@@ -1,0 +1,97 @@
+
+{% extends "layouts/application" %}
+
+{% block title %}
+    Novo Cliente
+{% endblock title %}
+
+{% block content %}
+
+
+<div class="container mt-5 pt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Novo Cliente</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form action="/clientes/criar" method="post">
+
+                <!-- ID -->
+                <div class="mb-3">
+                    <label for="id" class="form-label">ID</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="id"
+                        name="id"
+                        placeholder="Digite o ID do cliente"
+                        required
+                    >
+                </div>
+
+                <!-- Nome -->
+                <div class="mb-3">
+                    <label for="nome" class="form-label">Nome completo</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite o nome do cliente"
+                        required
+                    >
+                </div>
+
+                <!-- CPF -->
+                <div class="mb-3">
+                    <label for="cpf" class="form-label">CPF</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="cpf"
+                        name="cpf"
+                        placeholder="000.000.000-00"
+                        maxlength="14"
+                        required
+                    >
+                </div>
+
+                   // {% if erro %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>Atenção!</strong> {{ erro }}
+
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Fechar">
+                    </button>
+                </div>
+                  //  {% endif %}
+
+                <hr>
+
+                <!-- Botões -->
+                <div class="d-flex gap-2">
+
+                    <button type="submit" class="btn btn-success">
+                        Salvar Cliente
+                    </button>
+
+                    <a href="/clientes" class="btn btn-secondary">
+                        Voltar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}
